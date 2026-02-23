@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BEUShareBox | Ürün Paylaşım Platformu</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Toast Bildirim Sistemi -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Üst Bilgi / Navigasyon -->
+    <header class="main-header">
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">📦</span>
+                <h1>BEUShareBox</h1>
+            </div>
+            
+            <div class="search-bar">
+                <input type="search" id="search-input" placeholder="Ürünlerde ara...">
+            </div>
+
+            <div class="header-actions">
+                <button id="theme-toggle" class="btn-icon" title="Tema Değiştir">
+                    <span class="icon-sun">☀️</span>
+                    <span class="icon-moon">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container main-content">
+        <!-- Yan Panel: İstatistikler ve Form -->
+        <aside class="sidebar">
+            <!-- İstatistik Paneli -->
+            <section class="card stats-panel">
+                <h3>📊 İstatistikler</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <span class="stat-value" id="total-products">0</span>
+                        <span class="stat-label">Ürün</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="total-likes">0</span>
+                        <span class="stat-label">Beğeni</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ürün Ekleme Formu -->
+            <section class="card form-panel">
+                <h3>➕ Yeni Ürün Paylaş</h3>
+                <form id="product-form">
+                    <div class="form-group">
+                        <label for="title">Ürün Başlığı</label>
+                        <input type="text" id="title" required placeholder="Örn: Kablosuz Kulaklık">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="price">Fiyat (TL)</label>
+                        <input type="number" id="price" required min="0" step="0.01" placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="category">Kategori</label>
+                        <select id="category" required>
+                            <option value="">Seçiniz...</option>
+                            <option value="Elektronik">Elektronik</option>
+                            <option value="Moda">Moda</option>
+                            <option value="Ev & Yaşam">Ev & Yaşam</option>
+                            <option value="Kitap">Kitap</option>
+                            <option value="Spor">Spor</option>
+                            <option value="Diğer">Diğer</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="image-input">Ürün Görseli</label>
+                        <div class="image-upload-wrapper">
+                            <input type="file" id="image-input" accept="image/*" class="hidden">
+                            <label for="image-input" class="image-upload-label">
+                                <span id="upload-text">Görsel Seç</span>
+                                <img id="image-preview" class="hidden" alt="Önizleme">
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Açıklama</label>
+                        <textarea id="description" required placeholder="Ürün hakkında detaylı bilgi ver..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Paylaşımı Yayınla</button>
+                </form>
+            </section>
+        </aside>
+
+        <!-- Ana İçerik: Filtreler ve Ürünler -->
+        <section class="content-area">
+            <!-- Filtreleme ve Sıralama -->
+            <div class="controls-bar card">
+                <div class="filter-group">
+                    <label>Kategori:</label>
+                    <div class="filter-buttons" id="category-filters">
+                        <button class="btn-filter active" data-category="all">Hepsi</button>
+                        <button class="btn-filter" data-category="Elektronik">Elektronik</button>
+                        <button class="btn-filter" data-category="Moda">Moda</button>
+                        <button class="btn-filter" data-category="Ev & Yaşam">Ev & Yaşam</button>
+                        <button class="btn-filter" data-category="Kitap">Kitap</button>
+                        <button class="btn-filter" data-category="Spor">Spor</button>
+                        <button class="btn-filter" data-category="Diğer">Diğer</button>
+                    </div>
+                </div>
+
+                <div class="sort-group">
+                    <label for="sort-select">Sırala:</label>
+                    <select id="sort-select">
+                        <option value="newest">En Yeni</option>
+                        <option value="price-asc">Fiyat (Artan)</option>
+                        <option value="price-desc">Fiyat (Azalan)</option>
+                        <option value="likes">Beğeni Sayısı</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Ürün Kartları Grid -->
+            <div id="product-grid" class="product-grid">
+                <!-- Ürünler JS ile buraya gelecek -->
+                <div class="empty-state">
+                    <p>Henüz ürün paylaşılmamış. İlk paylaşımı sen yap!</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="main-footer">
+        <div class="container">
+            <p>&copy; 2026 BEUShareBox - Bitlis Eren Üniversitesi Sınıf Projesi</p>
+        </div>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+</body>
+</html>
